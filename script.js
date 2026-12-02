@@ -92,3 +92,44 @@ function escapeStatusHTML(text) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
+
+
+// ===== KIRIM EVALUASI PENGGUNA =====
+const evaluationForm = document.getElementById('evaluationForm');
+
+if (evaluationForm) {
+  evaluationForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const button = evaluationForm.querySelector('button[type="submit"]');
+    const status = document.getElementById('evaluationStatus');
+
+    const data = {
+      action: 'evaluasi',
+      q1: evaluationForm.querySelector('[name="q1"]:checked').value,
+      q2: evaluationForm.querySelector('[name="q2"]:checked').value,
+      q3: evaluationForm.querySelector('[name="q3"]:checked').value,
+      q4: evaluationForm.querySelector('[name="q4"]:checked').value,
+      q5: evaluationForm.querySelector('[name="q5"]:checked').value,
+      kritik: evaluationForm.kritik.value,
+      saran: evaluationForm.saran.value
+    };
+
+    button.disabled = true;
+    status.textContent = 'Mengirim evaluasi...';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+      },
+      body: new URLSearchParams(data)
+    });
+
+    status.textContent = 'Terima kasih! Evaluasimu telah dikirim.';
+    evaluationForm.reset();
+    button.disabled = false;
+  });
+}
+// ===== AKHIR KIRIM EVALUASI =====
